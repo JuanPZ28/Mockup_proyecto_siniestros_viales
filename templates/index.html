@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Modelo de Predicción de Severidad en Accidentes de Tránsito</title>
+      <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="icon" type="image/png" href="/static/images/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bitcount+Grid+Double:slnt,wght@-5,100..900&family=Exo+2:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="hud">
+    <h1>Modelo de Predicción de Severidad en Accidentes de Tránsito</h1> 
+    <p class="subtitle">BOOSTING XGB</p>
+  </header>
+
+   <center><em><p class="subtitle">Predicción inteligente, usuarios seguros</p></em></center>
+   <section id="descripcion">
+    <p style="text-align: center; font-style: italic;">
+      "El presente software consiste en una aplicación web orientada al análisis predictivo de riesgos en accidentes viales. A través de un modelo de aprendizaje supervisado (Boosting XGB), el sistema permite estimar la probabilidad de que un usuario se vea involucrado en un accidente con cierto nivel de severidad, en función de variables relacionadas con el entorno y las condiciones del usuario.
+      El usuario ingresa información relevante como las condiciones climáticas, el estado de la vía, la iluminación, características del vehículo y datos de la persona involucrada. Con base en estos datos, el modelo procesa la información y genera una predicción que clasifica el nivel de riesgo, proporcionando además una estimación probabilística.
+      El objetivo principal de la aplicación es brindar una herramienta de apoyo para la toma de decisiones, permitiendo al usuario identificar si se encuentra en un entorno potencialmente peligroso y, en consecuencia, adoptar medidas preventivas. De esta manera, el sistema busca contribuir a la reducción de riesgos y fomentar una mayor conciencia en materia de seguridad vial."
+    </p>
+   </section>
+  <center><h1>Formulario para el usuario</h1></center>
+
+
+    <form action="/predict" method="post">
+      <div class="contenedor">
+          <section id="condiciones">
+            <h2>Condiciones del ambiente</h2>
+
+            <label for="num_vehicles">Number of Vehicles (Número de vehículos):</label><br>
+            <input type="number" id="num_vehicles" name="num_vehicles" min="1" max="8" required><br><br>
+
+            <label for="time_24">Time 24hr (Hora en formato 24h, ej: 830 = 8:30am):</label><br>
+            <input type="number" id="time_24" name="time_24" min="0" max="2359" required><br><br>
+
+            <label for="road_surface">Road Surface (Estado de la vía):</label><br>
+            <select id="road_surface" name="road_surface" required>
+              <option value="">-- Selecciona / Select --</option>
+              <option value="Dry">Dry (Seca)</option>
+              <option value="Wet / Damp">Wet / Damp (Mojada / Húmeda)</option>
+              <option value="Frost / Ice">Frost / Ice (Helada / con hielo)</option>
+            </select><br><br>
+
+            <label for="lighting">Lighting Conditions (Condiciones de iluminación):</label><br>
+            <select id="lighting" name="lighting" required>
+              <option value="">-- Selecciona / Select --</option>
+              <option value="Daylight: street lights present">Daylight: street lights present (Luz de día con alumbrado)</option>
+              <option value="Darkness: street lights present and lit">Darkness: street lights present and lit (Oscuridad con alumbrado encendido)</option>
+              <option value="Darkness: street lights present but unlit">Darkness: street lights present but unlit (Oscuridad con alumbrado apagado)</option>
+              <option value="Darkness: street lighting unknown">Darkness: street lighting unknown (Oscuridad, alumbrado desconocido)</option>
+              <option value="Darkness: no street lighting">Darkness: no street lighting (Oscuridad sin alumbrado)</option>
+            </select><br><br>
+
+            <label for="weather">Weather Conditions (Condiciones climáticas):</label><br>
+            <select id="weather" name="weather" required>
+              <option value="">-- Selecciona / Select --</option>
+              <option value="Fine without high winds">Fine without high winds (Despejado sin vientos fuertes)</option>
+              <option value="Fine with high winds">Fine with high winds (Despejado con vientos fuertes)</option>
+              <option value="Raining without high winds">Raining without high winds (Lluvia sin vientos fuertes)</option>
+              <option value="Raining with high winds">Raining with high winds (Lluvia con vientos fuertes)</option>
+              <option value="Fog or mist - if hazard">Fog or mist - if hazard (Niebla o neblina peligrosa)</option>
+              <option value="Other">Other (Otro)</option>
+              <option value="Unknown">Unknown (Desconocido)</option>
+            </select><br><br>
+          </section>
+
+          <section id="victima">
+            <h2>Datos del usuario</h2>
+
+            <label for="casualty_class">User Class (Tipo de usuario):</label><br>
+            <select id="casualty_class" name="casualty_class" required>
+              <option value="">-- Selecciona / Select --</option>
+              <option value="Driver">Driver (Conductor)</option>
+              <option value="Passenger">Passenger (Pasajero)</option>
+              <option value="Pedestrian">Pedestrian (Peatón)</option>
+            </select><br><br>
+
+            <label for="sex">Sex of user (Sexo del usuario):</label><br>
+            <select id="sex" name="sex" required>
+              <option value="">-- Selecciona / Select --</option>
+              <option value="Male">Male (Masculino)</option>
+              <option value="Female">Female (Femenino)</option>
+            </select><br><br>
+
+            <label for="age">Age of user (Edad del usuario, 0-95):</label><br>
+            <input type="number" id="age" name="age" min="0" max="95" required><br><br>
+          </section>
+
+
+          <section id="vehiculo">
+            <h2>Vehículo</h2>
+
+            <label for="vehicle_type">Type of Vehicle (Tipo de vehículo):</label><br>
+            <select id="vehicle_type" name="vehicle_type" required>
+              <option value="">-- Selecciona / Select --</option>
+              <option value="Car">Car (Automóvil)</option>
+              <option value="Taxi/Private hire car">Taxi/Private hire car (Taxi / Auto de alquiler privado)</option>
+              <option value="Bus or coach (17 or more passenger seats)">Bus or coach 17+ seats (Autobús / Autocar, 17+ pasajeros)</option>
+              <option value="Minibus (8-16 passenger seats)">Minibus 8-16 seats (Minibús, 8-16 pasajeros)</option>
+              <option value="Pedal cycle">Pedal cycle (Bicicleta)</option>
+              <option value="M/cycle 50cc and under">M/cycle 50cc and under (Moto hasta 50cc)</option>
+              <option value="Motorcycle over 50cc and up to 125cc">Motorcycle 50-125cc (Motocicleta 50-125cc)</option>
+              <option value="Motorcycle over 125cc and up to 500cc">Motorcycle 125-500cc (Motocicleta 125-500cc)</option>
+              <option value="Motorcycle over 500cc">Motorcycle over 500cc (Motocicleta más de 500cc)</option>
+              <option value="Goods vehicle 3.5 tonnes mgw and under">Goods vehicle up to 3.5t (Vehículo de carga hasta 3.5t)</option>
+              <option value="Goods vehicle over 3.5 tonnes and under 7.5 tonnes mgw">Goods vehicle 3.5-7.5t (Vehículo de carga 3.5-7.5t)</option>
+              <option value="Goods vehicle 7.5 tonnes mgw and over">Goods vehicle 7.5t+ (Vehículo de carga más de 7.5t)</option>
+              <option value="Agricultural vehicle (includes diggers etc.)">Agricultural vehicle (Vehículo agrícola, incluye excavadoras)</option>
+              <option value="Ridden horse">Ridden horse (Caballo montado)</option>
+              <option value="Other Vehicle">Other Vehicle (Otro vehículo, tambien aplica peaton)</option>
+            </select><br><br>
+          </section>
+      </div>
+      <!-- BOTONES -->
+      <div class="botones">
+        <center>
+          <input id="registro" type="submit" value="Revisar / Submit">
+          <input id="reset" type="reset" value="Limpiar / Reset">
+        </center>
+      </div>
+    
+    </form>
+  
+
+  <footer class="hud">
+    <p class="subtitle">Por: Juan Lopez, Carlos Rueda</p>
+  </footer>
+
+</body>
+</html>

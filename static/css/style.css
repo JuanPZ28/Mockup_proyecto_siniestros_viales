@@ -1,0 +1,174 @@
+body{
+    font-family: "Exo 2", monospace;
+}
+.hud {
+  text-align: center;
+  padding: 15px ;
+  background-color: #1a3a4a;
+  color: white;
+  font-family: "Exo 2", monospace;
+}
+select{
+    font-family: "Exo 2", monospace;
+    height: 30px;
+    width: 300px;
+
+}
+option{
+    font-family: "Exo 2", monospace;
+    height: 90px;
+}
+button{
+    padding: 9px 20px;
+    font-family: "Exo 2", monospace;
+    font-size: 16px;
+    border-radius: 3px;
+    color: black;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+    border: 1.5px solid #000000;
+    box-shadow: 0px 4px 0px #000000;
+}
+button:hover{
+     background-color:#9b9b9b;
+}
+input {
+    padding: 9px 20px;
+    font-family: "Exo 2", monospace;
+    font-size: 16px;
+    border-radius: 3px;
+    color: black;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+    border: 1.5px solid #000000;
+    box-shadow: 0px 4px 0px #000000;
+}
+form{
+    font-family: "Exo 2", monospace;
+}
+#registro {
+    background-color: #2e7d52;
+}
+
+#registro:hover {
+    background-color: #1f5c3a;
+}
+
+#reset {
+    background-color: #8b2a2a;
+}
+
+#reset:hover {
+    background-color: #6b1f1f;
+}
+
+.botones{
+    padding: 15px;
+    color: white;
+}
+
+#descripcion{
+    border: 1px solid #864f4f;
+    border-radius: 6px;
+}
+
+#Riesgo {
+    border: 1px solid #00279d;
+    border-radius: 6px;
+    min-width: 45%;
+    font-size: 25px;
+    
+
+    /* estado inicial */
+    opacity: 0;
+    transform: translateY(40px);
+
+    /* animación */
+    animation: aparecer 0.8s ease-out forwards;
+}
+#Probabilidad{
+    font-size: 25px;
+
+        /* estado inicial */
+    opacity: 0;
+    transform: translateY(40px);
+
+    /* animación */
+    animation: aparecer 0.8s ease-out forwards;
+}
+#probabilidad {
+  font-size: 109px;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(40px); /* empieza abajo */
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0); /* sube a su posición */
+  }
+}
+#Tamaño_letra{
+    font-size: 80px;
+}
+#Probabilidad{
+    border: 1px solid #00279d;
+    border-radius: 6px;
+    min-width: 45%;
+}
+.contenedor_resultados{
+  display: flex;
+  justify-content: space-between; /* separa horizontalmente */
+  align-items: flex-start; /* misma altura arriba */
+  gap: 20px; /* espacio entre secciones */
+  height: 500px;
+}
+.contenedor {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+
+  width: 100%; 
+}
+#condiciones {
+  font-family: "Exo 2", monospace;  
+  border: 1px solid #db0000;
+  padding: 16px;
+  width: 500px;
+  border-radius: 6px;
+  color: #000000;
+  margin-top: 20px;
+  min-height: 100px; 
+}
+
+#victima {
+  font-family: "Exo 2", monospace;  
+  border: 1px solid #4ede00;
+  padding: 16px;
+  width: 500px;
+  border-radius: 6px;
+  color: #000000;
+  margin-top: 20px;
+  min-height: 100px;
+}
+
+#vehiculo {
+  font-family: "Exo 2", monospace;  
+  border: 1px solid #0038ba;
+  padding: 16px;
+  width: 500px;
+  border-radius: 6px;
+  color: #000000;
+  margin-top: 20px; 
+  min-height: 100px;
+}
+footer{
+    padding-top: 30px;
+}

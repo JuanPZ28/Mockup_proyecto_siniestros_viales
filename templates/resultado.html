@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Resultado</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="icon" type="image/png" href="/static/images/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bitcount+Grid+Double:slnt,wght@-5,100..900&family=Exo+2:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+ <header class="hud">
+    <h1>Modelo de Predicción de Severidad en Accidentes de Tránsito</h1> 
+    <p class="subtitle">BOOSTING XGB</p>
+  </header>
+      <center><h1>Resultado</h1></center>
+  <div class="contenedor_resultados">
+
+    <section id="Riesgo">
+        <center><h1>Riesgo:</h1> </center>
+        <div id="Tamaño_letra">
+        <p>{{ resultado }}</p>
+        </div>
+    </section>
+
+    <section id="Probabilidad">
+        <center><h1>Probabilidad:</h1></center>
+    <center><p id="probabilidad" data-valor="{{ probabilidad }}">
+    
+    </p></center>
+    </section>
+  </div>
+    <button onclick="window.location.href='/'">Volver</button>
+<script>
+  const elemento = document.getElementById("probabilidad");
+  const valorFinal = parseFloat(elemento.getAttribute("data-valor"));
+
+  let actual = 0;
+
+  const intervalo = setInterval(() => {
+    actual += valorFinal / 50; // velocidad
+
+    if (actual >= valorFinal) {
+      actual = valorFinal;
+      clearInterval(intervalo);
+    }
+
+    elemento.textContent = actual.toFixed(1) + "%";
+
+    // CAMBIO DE COLOR SEGUN VALOR
+    if (actual < 30) {
+      elemento.style.color = "green";
+    } else if (actual < 70) {
+      elemento.style.color = "orange";
+    } else {
+      elemento.style.color = "red";
+    }
+
+  }, 30);
+</script>
+</body>
+</html>
